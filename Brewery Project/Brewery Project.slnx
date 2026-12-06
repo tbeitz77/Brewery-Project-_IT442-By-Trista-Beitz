@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../BreweryInventoryEFClasses/bitsEFClasses.csproj" Id="e8e4f047-30f9-45ac-ba46-3bb92a4859cb" />
+  <Project Path="Brewery Project.csproj" />
+</Solution>
