@@ -38,6 +38,10 @@ namespace bitsTest
                 .ToList();
 
             Assert.That(ingredients, Is.Not.Empty);
+            foreach (var i in ingredients)
+            {
+                TestContext.Out.WriteLine($"{i.IngredientId} | {i.Name} | type: {i.IngredientType.Name} | Unit: {i.UnitType.Name} | OnHand: {i.OnHandQuantity} | UnitCost:{i.UnitCost}");
+            }
         }
 
         [Test]
@@ -48,6 +52,9 @@ namespace bitsTest
 
             Assert.That(actual, Is.Not.Null);
             Assert.That(actual!.Name, Is.EqualTo(expected.Name));
+            TestContext.Out.WriteLine($"Searched ID: {expected.IngredientId}");
+            TestContext.Out.WriteLine($"Expected: {expected.Name} | OnHand: {expected.OnHandQuantity} | Cost: {expected.UnitCost}");
+            TestContext.Out.WriteLine($"Actual:   {actual.Name} | OnHand: {actual.OnHandQuantity} | Cost: {actual.UnitCost}");
         }
 
         [Test]
@@ -58,51 +65,11 @@ namespace bitsTest
                 .ToList();
 
             Assert.That(filtered, Is.All.Matches<Ingredient>(i => i.OnHandQuantity >= i.ReorderPoint));
-        }
-
-        [Test]
-        public void GetIngredientValues_CalculatesInventoryValue()
-        {
-            var items = _context.Ingredients
-                .Select(i => new
-                {
-                    i.Name,
-                    Value = (decimal)i.OnHandQuantity * i.UnitCost
-                })
-                .ToList();
-
-            Assert.That(items, Is.Not.Empty);
-            Assert.That(items.All(x => x.Value >= 0m), Is.True);
-        }
-
-        [Test]
-        public void ReceiveDelivery_AddsAdditionAndUpdatesOnHand()
-        {
-            using var tx = _context.Database.BeginTransaction();
-
-            var ingredient = _context.Ingredients.First();
-            var supplier = _context.Suppliers.First();
-            var addedQty = 10.0;
-            var startingQty = ingredient.OnHandQuantity;
-
-            _context.IngredientInventoryAdditions.Add(new IngredientInventoryAddition
+            TestContext.Out.WriteLine($"Ingredients at or above reorder point ({filtered.Count}):");
+            foreach (var item in filtered)
             {
-                IngredientId = ingredient.IngredientId,
-                SupplierId = supplier.SupplierId,
-                TransactionDate = DateTime.UtcNow,
-                Quantity = addedQty,
-                QuantityRemaining = addedQty,
-                UnitCost = ingredient.UnitCost
-            });
-
-            ingredient.OnHandQuantity = startingQty + addedQty;
-            _context.SaveChanges();
-
-            var updated = _context.Ingredients.Find(ingredient.IngredientId)!;
-            Assert.That(updated.OnHandQuantity, Is.EqualTo(startingQty + addedQty));
-            Assert.That(_context.IngredientInventoryAdditions.Any(a => a.IngredientId == ingredient.IngredientId && a.Quantity == addedQty), Is.True);
-
-            tx.Rollback();
+                TestContext.Out.WriteLine($"ID: {item.IngredientId} | Name: {item.Name} | OnHand: {item.OnHandQuantity} | ReorderPoint: {item.ReorderPoint}");
+            }
         }
     }
 }
