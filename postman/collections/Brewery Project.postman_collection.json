@@ -1,0 +1,125 @@
+{
+  "info": {
+    "_postman_id": "5e0626bc-8998-42a8-ab2c-c6261e036ce3",
+    "name": "Brewery Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60214843",
+    "_collection_link": "https://go.postman.co/collection/60214843-5e0626bc-8998-42a8-ab2c-c6261e036ce3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Ingredient Order Information",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7191",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7191"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get A Supplier",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5264/api/Suppliers/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5264",
+          "path": [
+            "api",
+            "Suppliers",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get A Ingredient",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5264/api/Ingredients/<id>",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5264",
+          "path": [
+            "api",
+            "Ingredients",
+            "<id>"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add new Inventory Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ingredientId\":1,\"orderDate\":\"2026-12-08T00:00:00\",\"estimatedDeliveryDate\":\"2026-12-11T00:00:00\",\"transactionDate\":\"2026-12-11T00:00:00\",\"supplierId\":1,\"quantity\":40,\"quantityRemaining\":25,\"unitCost\":4.5,\"ingredient\":null,\"supplier\":null}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5264/api/IngredientInventoryAdditions/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5264",
+          "path": [
+            "api",
+            "IngredientInventoryAdditions",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5264/api/IngredientInventoryAdditions/48",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5264",
+          "path": [
+            "api",
+            "IngredientInventoryAdditions",
+            "48"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
