@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 namespace bitsTest
 {
-    public class RecieveIngredientsDeliveryTests
+    public class ReceiveIngredientsDeliveryTests
     {
         private bitsContext _context = null!;
 
@@ -70,6 +70,50 @@ namespace bitsTest
             {
                 TestContext.Out.WriteLine($"ID: {item.IngredientId} | Name: {item.Name} | OnHand: {item.OnHandQuantity} | ReorderPoint: {item.ReorderPoint}");
             }
+        }
+
+        [Test]
+        public void LogIncomingDelivery_AddsAndDeletesInventoryAddition() //new log for incoming delivery 
+        {
+            var ingredient = _context.Ingredients.First();
+            var supplier = _context.Suppliers.First();
+
+            double deliveryQty = 30.5;
+            double originalOnHand = ingredient.OnHandQuantity;
+
+            var newAddition = new IngredientInventoryAddition
+            {
+                IngredientId = ingredient.IngredientId,
+                SupplierId = supplier.SupplierId,
+                OrderDate = DateTime.UtcNow.AddDays(-3),
+                EstimatedDeliveryDate = DateTime.UtcNow,
+                TransactionDate = DateTime.UtcNow,
+                Quantity = deliveryQty,
+                QuantityRemaining = deliveryQty,
+                UnitCost = ingredient.UnitCost > 0 ? ingredient.UnitCost : 2.5m
+            };
+
+            // Create + Update
+            _context.IngredientInventoryAdditions.Add(newAddition);
+            ingredient.OnHandQuantity += deliveryQty;
+            _context.SaveChanges();
+
+            int additionId = newAddition.IngredientInventoryAdditionId;
+            var saved = _context.IngredientInventoryAdditions.Find(additionId);
+            Assert.That(saved, Is.Not.Null);
+            Assert.That(ingredient.OnHandQuantity, Is.EqualTo(originalOnHand + deliveryQty));
+
+            TestContext.Out.WriteLine($"Logged Delivery ID: {additionId} | OnHand: {originalOnHand} -> {ingredient.OnHandQuantity}");
+
+            // Delete + Revert OnHandQuantity
+            _context.IngredientInventoryAdditions.Remove(saved!);
+            ingredient.OnHandQuantity = originalOnHand;
+            _context.SaveChanges();
+
+            var deleted = _context.IngredientInventoryAdditions.Find(additionId);
+            Assert.That(deleted, Is.Null);
+
+            TestContext.Out.WriteLine($"Deleted Delivery ID: {additionId} | OnHand reverted to: {ingredient.OnHandQuantity}");
         }
     }
 }
