@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang = "english">
+    <meta charset = "UTF-8"/>
+    <meta name = "viewport" content = "width = device-width, intial-scale = 1.0" />:
+    <title> Brewery Inventory Tracking System - Recieved Delivery </title>
+    <link rel="stylesheet" href="styles.css" />
+    
+</head>
+<body>
+    <header class = "topbar">
+        <div>
+            <h1>Brewery Inventory Tracking System</h1>
+            <p class = "subtitle"> Receive Ingredient Delivery &amp; Stock Monitoring</p>
+        </div>
+        <nav class = "nav-links">
+             <a href="#receive-form" class="active">Receive Delivery</a>
+             <a href="#recent-deliveries">Delivery Log</a>
+             <a href="#inventory-status">Ingredient Stock</a>
+        </nav>
+    </header>
+
+ <main class="container">
+    <!-- Receive Delivery Form -->
+    <section id="receive-form" class="card">
+      <h2>Log Incoming Ingredient Delivery</h2>
+      <form>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ingredient">Ingredient</label>
+            <select id="ingredient" name="ingredient">
+              <option value="">-- Select Ingredient --</option>
+              <option value="1">2-Row Pale Malt (lb)</option>
+              <option value="2">Cascade Hops (oz)</option>
+              <option value="3">Crystal 40L Malt (lb)</option>
+              <option value="4">Safale US-05 Yeast (pkg)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="supplier">Supplier</label>
+            <select id="supplier" name="supplier">
+              <option value="">-- Select Supplier --</option>
+              <option value="1">BSG CraftBrewing</option>
+              <option value="2">Country Malt Group</option>
+              <option value="3">Yakima Chief Hops</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="orderDate">Order Date</label>
+            <input type="date" id="orderDate" name="orderDate" value="2026-12-10" />
+          </div>
+
+          <div class="form-group">
+            <label for="estDeliveryDate">Estimated Delivery Date</label>
+            <input type="date" id="estDeliveryDate" name="estDeliveryDate" value="2026-12-14" />
+          </div>
+
+          <div class="form-group">
+            <label for="transactionDate">Received / Transaction Date</label>
+            <input type="date" id="transactionDate" name="transactionDate" value="2026-12-14" />
+          </div>
+
+          <div class="form-group">
+            <label for="quantity">Quantity Received</label>
+            <input type="number" id="quantity" name="quantity" step="0.01" placeholder="e.g., 50.00" />
+          </div>
+
+          <div class="form-group">
+            <label for="unitCost">Unit Cost ($)</label>
+            <input type="number" id="unitCost" name="unitCost" step="0.01" placeholder="e.g., 1.45" />
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Delivery / Lot Notes (Optional)</label>
+            <input type="text" id="notes" name="notes" placeholder="Lot # or invoice reference" />
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="btn-primary">Log Delivery &amp; Update Stock</button>
+          <button type="reset" class="btn-secondary">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+ <section id="recent-deliveries" class="card">
+      <h2>Recent Ingredient Deliveries</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Delivery ID</th>
+            <th>Ingredient</th>
+            <th>Supplier</th>
+            <th>Qty Added</th>
+            <th>Qty Remaining</th>
+            <th>Unit Cost</th>
+            <th>Transaction Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>104</td>
+            <td>2-Row Pale Malt</td>
+            <td>Country Malt Group</td>
+            <td>55.00 lb</td>
+            <td>55.00 lb</td>
+            <td>$1.20</td>
+            <td>2026-12-13</td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>Cascade Hops</td>
+            <td>Yakima Chief Hops</td>
+            <td>16.00 oz</td>
+            <td>12.50 oz</td>
+            <td>$1.85</td>
+            <td>2026-12-11</td>
+          </tr>
+          <tr>
+            <td>DEL-104</td>
+            <td>White Wheat Malt</td>
+            <td>Briess Malt &amp; Ingredients</td>
+            <td>500 lb</td>
+            <td>450 lb</td>
+            <td>$0.68 / lb</td>
+            <td>2026-12-16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+<section id="inventory-status" class="card">
+      <div class="section-header">
+        <h2>Ingredient On-Hand &amp; Reorder Levels</h2>
+        <div class="filter-controls">
+          <input type="text" placeholder="Search ingredient..." />
+          <label class="checkbox-label">
+            <input type="checkbox" /> Show below reorder point only
+          </label>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Ingredient</th>
+            <th>Type</th>
+            <th>On-Hand Qty</th>
+            <th>Reorder Point</th>
+            <th>Unit</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>2-Row Pale Malt</td>
+            <td>Grain</td>
+            <td>180.00</td>
+            <td>100.00</td>
+            <td>lb</td>
+            <td><span class="badge ok">In Stock</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Cascade Hops</td>
+            <td>Hops</td>
+            <td>14.00</td>
+            <td>20.00</td>
+            <td>oz</td>
+            <td><span class="badge low">Reorder Needed</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Safale US-05 Yeast</td>
+            <td>Yeast</td>
+            <td>12.00</td>
+            <td>10.00</td>
+            <td>pkg</td>
+            <td><span class="badge ok">In Stock</span></td>
+          </tr>
+            <tr>
+            <td>White Wheat Malt</td>
+            <td>Grain</td>
+            <td>450 lb</td>
+            <td>200 lb</td>
+            <td><span class="badge ok">In Stock</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

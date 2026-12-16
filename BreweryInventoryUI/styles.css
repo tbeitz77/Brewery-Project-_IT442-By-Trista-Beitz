@@ -1,0 +1,210 @@
+/*Global Reset and Base Typography*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+    background-color: whitesmoke; /*soft off white page background*/
+    color: #1f2937; /*defualt text color - dark charcoal*/
+    line-height: 1.5;
+}
+/*Top Header and Navigation*/
+.topbar {
+    background-color: #1e293b; /*Deep slate/stout header*/
+    color:#ffffff;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    border-bottom: 4px solid #d97706; /* Warm amber brewery accent */
+}
+
+.topbar h1 {
+    font-size: 1.3rem;
+}
+
+.subtitle {
+    font-size: .8rem;
+    color: #fbbf24; /* Warm gold subtitle that pops on dark header */
+    margin-top: 0.15rem;
+}
+
+.nav-links a {
+    color: #e2e8f0; /* Crisp light gray links */
+    text-decoration: none;
+    margin-left: 1.25rem;
+    font-weight: 400;
+    padding: 0.25rem;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: #ffffff;
+    border-bottom: 2px solid #fbbf24;
+}
+/*Main page Container and card selection*/
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background: #ffffff; /* Crisp white cards over whitesmoke page */
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: #0f172a;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 0.5rem;
+}
+
+/*Form Grid, inputs and buttons*/
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+  color: #1e293b; /* Dark slate labels pop clearly on white card */
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #d97706;
+}
+
+.button-row {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-primary {
+  background-color: #b45309; /* Rich copper/amber button */
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  border: 1px solid #cdb5e1;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #92400e;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: #1e293b;
+  padding: 0.6rem 1.1rem;
+  border-radius: 5px;
+  border: 1px solid #cdb5e1;
+  font-weight: 500;
+  cursor: pointer;
+}
+/*Section header, filters, Tables, and Status badges*/
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  margin-bottom: 0.125rem;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-controls input[type="text"] {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+}
+
+.checkbox-label {
+  font-size: 0.9rem;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1f2937;
+}
+
+th {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.badge {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.badge.ok {
+  background-color: #7fffac;
+  color: #166534;
+}
+
+.badge.low {
+  background-color: #fa7e7e;
+  color: #991b1b;
+}
